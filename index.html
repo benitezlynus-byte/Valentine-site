@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(120deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Romantic glowing background */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.25), transparent);
+    animation: glow 6s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { opacity: 0.4; }
+    to { opacity: 0.8; }
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 330px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #ff2f68;
+  }
+
+  button {
+    margin: 10px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    background: #ff2f68;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #ff004c;
+  }
+
+  #yesBtn {
+    padding: 15px 40px;
+    font-size: 24px;
+  }
+
+  #noBtn {
+    position: static;
+  }
+
+  #answers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gallery {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .gallery img {
+    position: fixed;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    opacity: 0.7;
+  }
+
+  .gallery img:nth-child(1) {
+    top: 10%;
+    left: 5%;
+    transform: rotate(-15deg);
+  }
+
+  .gallery img:nth-child(2) {
+    top: 15%;
+    right: 8%;
+    transform: rotate(20deg);
+  }
+
+  .gallery img:nth-child(3) {
+    bottom: 10%;
+    left: 10%;
+    transform: rotate(-25deg);
+  }
+
+  .gallery img:nth-child(4) {
+    top: 50%;
+    right: 5%;
+    transform: rotate(15deg);
+  }
+
+  .gallery img:nth-child(5) {
+    bottom: 15%;
+    right: 10%;
+    transform: rotate(-10deg);
+  }
+
+  .gallery img:nth-child(6) {
+    top: 60%;
+    left: 3%;
+    transform: rotate(25deg);
+  }
+
+  .note {
+    font-size: 14px;
+    margin-top: 15px;
+    color: #444;
+  }
+
+  /* Floating hearts */ 
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 22px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+  }
+
+  @keyframes floatUp {
+    from {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh) scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  /* Floating photos (behave like the hearts) */
+  .photo {
+    position: absolute;
+    bottom: -140px;
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    opacity: 0.9;
+    pointer-events: none;
+    animation-name: floatUpPhoto;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  @keyframes floatUpPhoto {
+    from {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh) scale(1.1) rotate(20deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1 id="question">Hi are you my baby vhenvhen? 💕</h1>
+  <div id="answers">
+    <button onclick="next()">YESSS</button>
+    <button onclick="next()">Hi babyyy</button>
+  </div>
+</div>
+
+<script>
+let step = 0;
+const FLOAT_PHOTOS = [
+  'photo1.jpg',
+  'photo2.jpg',
+  'photo3.jpg',
+  'photo4.jpg',
+  'photo5.jpg',
+  'photo6.jpg',
+  'photo7.jpg',
+  'photo8.jpg',
+  'photo9.jpg',
+  'photo10.jpg'
+];
+let photoIntervalId = null;
+
+function next() {
+  const q = document.getElementById("question");
+  const a = document.getElementById("answers");
+  step++;
+
+  if (step === 1) {
+    q.innerHTML = "Hi my loves so sweet my laloves sugar plum honey bunchhhh";
+    a.innerHTML = `
+      <button id="bruhBtn" onclick="runAway(this)">Bruhhhh</button>
+      <button onclick="next()">Hiiii</button>
+    `;
+  }
+  
+  if (step === 2) {
+    q.innerHTML = "I have a question 💌";
+    a.innerHTML = `
+      <button onclick="next()">Yes</button>
+      <button onclick="next()">Sure</button>
+    `;
+  }
+
+  if (step === 3) {
+    q.innerHTML = "Will you be my Valentine? 💖";
+    a.innerHTML = `
+      <button id="yesBtn" onclick="finalYes()">YESSS!</button>
+      <button id="noBtn" onclick="runAway(this)">No 😏</button>
+    `;
+  }
+}
+
+function runAway(btn) {
+  const x = Math.random() * 500 - 250;
+  const y = Math.random() * 400 - 200;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function finalYes() {
+  const q = document.getElementById("question");
+  const a = document.getElementById("answers");
+
+  q.innerHTML = "YAY!!! 💘💘💘";
+  a.innerHTML = `
+    <p class="note">
+      I LOVE YOU SO MUCH IM SO HAPPYYYY 😌💞<br>
+      Looking Forward to Valentine’s Day 💐
+    </p>
+  `;
+
+  // start continuous floating photos
+  startPhotoRain();
+}
+
+function startPhotoRain(interval = 800) {
+  if (photoIntervalId) return; // already running
+  // initial burst
+  for (let i = 0; i < FLOAT_PHOTOS.length; i++) {
+    setTimeout(() => createPhoto(FLOAT_PHOTOS[i]), i * 300);
+  }
+  photoIntervalId = setInterval(() => {
+    const src = FLOAT_PHOTOS[Math.floor(Math.random() * FLOAT_PHOTOS.length)];
+    createPhoto(src);
+  }, interval);
+}
+
+function stopPhotoRain() {
+  if (!photoIntervalId) return;
+  clearInterval(photoIntervalId);
+  photoIntervalId = null;
+}
+
+/* Hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 300);
+
+/* Floating photos: create and float images upward, then remove */
+function createPhoto(src) {
+  const img = document.createElement('img');
+  img.className = 'photo';
+  img.src = src;
+  img.style.left = Math.random() * 90 + 'vw';
+  // random duration between 6s and 10s
+  const dur = (Math.random() * 4 + 6).toFixed(2);
+  img.style.animationDuration = dur + 's';
+  document.body.appendChild(img);
+  setTimeout(() => img.remove(), (parseFloat(dur) * 1000) + 500);
+}
+
+</script>
+
+</body>
+</html>
+ 
